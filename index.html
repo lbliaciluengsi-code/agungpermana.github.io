@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agung Permana | Cloud & Infrastructure Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            z-index: 1000;
+            padding: 0 24px;
+        }
+
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+
+        /* Hero */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 24px;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 640px;
+        }
+
+        .hero-greeting {
+            color: #3b82f6;
+            font-size: 1.125rem;
+            margin-bottom: 16px;
+        }
+
+        .hero-name {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .hero-name span {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-title {
+            font-size: 1.5rem;
+            color: #cbd5e1;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .hero-desc {
+            color: #94a3b8;
+            margin-bottom: 32px;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 14px 32px;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            color: #93c5fd;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(59, 130, 246, 0.12);
+            border-color: rgba(59, 130, 246, 0.6);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 24px;
+        }
+
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 48px;
+        }
+
+        .section-title .highlight {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: #94a3b8;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .about-box {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        /* Experience */
+        .exp-list {
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+        }
+
+        .exp-item {
+            border-left: 2px solid rgba(59, 130, 246, 0.4);
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .exp-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            background: #3b82f6;
+            border-radius: 50%;
+        }
+
+        .exp-role {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+
+        .exp-company {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+
+        .exp-period {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        .exp-desc {
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        /* Skills */
+        .skills-category {
+            margin-bottom: 40px;
+        }
+
+        .skills-category h3 {
+            color: #3b82f6;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 999px;
+            font-size: 0.875rem;
+            color: #cbd5e1;
+            transition: background 0.3s, transform 0.2s, border-color 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: rgba(59, 130, 246, 0.18);
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Glassmorphism shared */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 32px;
+            transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(59, 130, 246, 0.1);
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 12px;
+        }
+
+        .project-desc {
+            color: #94a3b8;
+            margin-bottom: 16px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .project-tag {
+            padding: 4px 12px;
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 999px;
+            font-size: 0.75rem;
+            color: #93c5fd;
+        }
+
+        /* Contact */
+        #contact {
+            text-align: center;
+        }
+
+        #contact .section-title {
+            margin-bottom: 24px;
+        }
+
+        .contact-desc {
+            color: #94a3b8;
+            max-width: 500px;
+            margin: 0 auto 40px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: border-color 0.3s, background 0.3s, transform 0.2s;
+        }
+
+        .contact-link:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            background: rgba(59, 130, 246, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .contact-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            color: #475569;
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-name {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-box {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-inner">
+            <span class="logo">Agung Permana</span>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home">
+        <div class="hero-content">
+            <h1 class="hero-name"><span>Agung Permana</span></h1>
+            <p class="hero-title">Cloud & Infrastructure Engineer</p>
+            <p class="hero-desc">Building and maintaining resilient cloud infrastructure with a focus on stability, security, and high performance.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">Get in Touch</a>
+                <a href="#experience" class="btn-secondary">View Experience</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-inner">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2 class="section-title">About <span class="highlight">Me</span></h2>
+                    <p>I am an experienced Cloud Engineer with deep expertise in managing and optimizing enterprise-grade cloud infrastructure across multiple platforms and technologies.</p>
+                    <p>I focus on operating cloud infrastructure for a provider company, ensuring that services run with strong stability, security, and performance.</p>
+                    <p>I have a proven track record of improving cluster performance, executing zero-downtime cluster upgrades, and implementing best practices for system security and reliability.</p>
+                </div>
+                <div>
+                    <div class="about-box">
+                        <img src="agung.jpg" alt="Agung Permana" style="width:100%;height:100%;object-fit:cover;border-radius:12px;" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="section-inner">
+            <h2 class="section-title">Experience <span class="highlight">&#8226;</span></h2>
+            <div class="exp-list">
+                <div class="exp-item">
+                    <p class="exp-role">Administrative Officer</p>
+                    <p class="exp-company">PT Immortal Pharmaceutical Laboratories</p>
+                    <p class="exp-period">2 Years Experience</p>
+                    <p class="exp-desc">Responsible for document management, data processing, reporting, and administrative coordination while ensuring accuracy, efficiency, and smooth day-to-day business operations.</p>
+                </div>
+                <div class="exp-item">
+                    <p class="exp-role">IT Support Engineer</p>
+                    <p class="exp-company">PT Gian Teknosindo Solusi</p>
+                    <p class="exp-period">3 Years Experience</p>
+                    <p class="exp-desc">Managed hardware deployment, software installation, system maintenance, and technical troubleshooting across various IT environments. Delivered efficient solutions to minimize downtime, improve system performance, and support business operations through reliable technical services.</p>
+                </div>
+                <div class="exp-item">
+                    <p class="exp-role">Warehouse Staff</p>
+                    <p class="exp-company">PT Think Media Indonesia</p>
+                    <p class="exp-period">2 Years Experience</p>
+                    <p class="exp-desc">Responsible for inventory management, stock reconciliation, goods receiving and dispatching, and warehouse documentation. Collaborated with operational teams to maintain inventory accuracy, optimize storage organization, and ensure timely distribution of products.</p>
+                </div>
+                <div class="exp-item">
+                    <p class="exp-role">Freelance IT Support Engineer</p>
+                    <p class="exp-company">PT Metrotech Tagar Indonesia – TransJakarta Project</p>
+                    <p class="exp-period">3 Years Experience</p>
+                    <p class="exp-desc">Delivered technical support for critical transportation systems by diagnosing and resolving hardware, software, and network-related issues. Collaborated with operational teams to maintain system availability, improve performance, and ensure uninterrupted service delivery across TransJakarta facilities.</p>
+                </div>
+                <div class="exp-item">
+                    <p class="exp-role">Service Desk Engineer</p>
+                    <p class="exp-company">PT Lintas Media Danawa (LMD) – Assigned to PT Aplikanusa Lintasarta</p>
+                    <p class="exp-period">Present</p>
+                    <p class="exp-desc">Delivering IT service support for enterprise environments by handling incidents, service requests, and technical troubleshooting. Collaborating with infrastructure, network, and application teams to resolve issues efficiently, minimize service disruptions, and ensure high-quality IT service delivery in accordance with SLA standards.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="section-inner">
+            <h2 class="section-title">Education <span class="highlight">&#8226;</span></h2>
+            <div class="exp-list">
+                <div class="exp-item">
+                    <p class="exp-role">Computer and Network Engineering (TKJ)</p>
+                    <p class="exp-company" style="color:#fff; font-weight:600;">SMK Purna Usaha 2 Depok</p>
+                    <p class="exp-desc">Specialized in computer networking, hardware and software maintenance, system administration, and IT infrastructure fundamentals. <br>📍 Depok, Indonesia</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="section-inner">
+            <h2 class="section-title"><span class="highlight">Skills</span></h2>
+
+            <div class="skills-category">
+                <h3>Cloud Platforms</h3>
+                <div class="skills-tags">
+                    <span class="skill-tag">OpenStack</span>
+                    <span class="skill-tag">Red Hat OpenStack Platform (RHOSP)</span>
+                    <span class="skill-tag">Amazon Web Services (AWS)</span>
+                    <span class="skill-tag">Microsoft Azure</span>
+                    <span class="skill-tag">Google Cloud Platform (GCP)</span>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h3>Containerization &amp; Orchestration</h3>
+                <div class="skills-tags">
+                    <span class="skill-tag">Kubernetes</span>
+                    <span class="skill-tag">OpenShift</span>
+                    <span class="skill-tag">Docker</span>
+                    <span class="skill-tag">Docker Compose</span>
+                    <span class="skill-tag">Docker Swarm</span>
+                    <span class="skill-tag">Podman</span>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h3>Virtualization</h3>
+                <div class="skills-tags">
+                    <span class="skill-tag">VMware</span>
+                    <span class="skill-tag">KVM Virtualization</span>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h3>Operating Systems</h3>
+                <div class="skills-tags">
+                    <span class="skill-tag">Red Hat Enterprise Linux (RHEL)</span>
+                    <span class="skill-tag">Rocky Linux</span>
+                    <span class="skill-tag">CentOS</span>
+                    <span class="skill-tag">Ubuntu</span>
+                    <span class="skill-tag">Windows Server</span>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h3>Networking</h3>
+                <div class="skills-tags">
+                    <span class="skill-tag">TCP/IP</span>
+                    <span class="skill-tag">DNS</span>
+                    <span class="skill-tag">DHCP</span>
+                    <span class="skill-tag">VPN</span>
+                    <span class="skill-tag">Firewall Management</span>
+                    <span class="skill-tag">Network Troubleshooting</span>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h3>Automation &amp; Scripting</h3>
+                <div class="skills-tags">
+                    <span class="skill-tag">Ansible</span>
+                    <span class="skill-tag">Bash</span>
+                    <span class="skill-tag">Python</span>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h3>CI/CD &amp; Version Control</h3>
+                <div class="skills-tags">
+                    <span class="skill-tag">Jenkins</span>
+                    <span class="skill-tag">GitLab</span>
+                    <span class="skill-tag">GitHub</span>
+                    <span class="skill-tag">Bitbucket</span>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h3>Web Services</h3>
+                <div class="skills-tags">
+                    <span class="skill-tag">Nginx</span>
+                    <span class="skill-tag">Node.js</span>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h3>Monitoring &amp; Observability</h3>
+                <div class="skills-tags">
+                    <span class="skill-tag">Prometheus</span>
+                    <span class="skill-tag">Grafana</span>
+                    <span class="skill-tag">Loki</span>
+                    <span class="skill-tag">Elastic Stack (ELK)</span>
+                    <span class="skill-tag">Alert Management</span>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h3>Databases</h3>
+                <div class="skills-tags">
+                    <span class="skill-tag">PostgreSQL</span>
+                    <span class="skill-tag">MySQL</span>
+                    <span class="skill-tag">MongoDB</span>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h3>Infrastructure &amp; Operations</h3>
+                <div class="skills-tags">
+                    <span class="skill-tag">Linux Administration</span>
+                    <span class="skill-tag">System Administration</span>
+                    <span class="skill-tag">Infrastructure Monitoring</span>
+                    <span class="skill-tag">Incident Management</span>
+                    <span class="skill-tag">Root Cause Analysis (RCA)</span>
+                    <span class="skill-tag">Technical Troubleshooting</span>
+                    <span class="skill-tag">Service Desk Operations</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-inner">
+            <h2 class="section-title">Featured <span class="highlight">Projects</span></h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3 class="project-title">Private Cloud Platform</h3>
+                    <p class="project-desc">Designed and deployed an OpenStack private cloud for internal services with high scalability and resource efficiency.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">OpenStack</span>
+                        <span class="project-tag">Linux</span>
+                        <span class="project-tag">Networking</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <h3 class="project-title">Kubernetes Cluster</h3>
+                    <p class="project-desc">Implemented a highly available Kubernetes cluster for production environments with seamless scaling.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Kubernetes</span>
+                        <span class="project-tag">Docker</span>
+                        <span class="project-tag">Helm</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <h3 class="project-title">Enterprise Backup Solution</h3>
+                    <p class="project-desc">Deployed and managed a robust enterprise backup infrastructure using Veeam with disaster recovery capabilities.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Veeam</span>
+                        <span class="project-tag">Storage</span>
+                        <span class="project-tag">Automation</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <h3 class="project-title">Infrastructure as Code</h3>
+                    <p class="project-desc">Developed and maintained infrastructure using Ansible and Terraform for automated provisioning and configuration management.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Ansible</span>
+                        <span class="project-tag">Terraform</span>
+                        <span class="project-tag">IaC</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-inner">
+            <h2 class="section-title">Let's <span class="highlight">Connect</span></h2>
+            <p class="contact-desc">I'm always open to discussing new projects, opportunities, or just about anything related to cloud infrastructure and technology.</p>
+            <div class="contact-links">
+                <a href="mailto:agung48permana@gmail.com" class="contact-link">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    agung48permana@gmail.com
+                </a>
+                <a href="https://wa.me/62817751861" class="contact-link" target="_blank">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.1 16.8h-.1c-2.3 0-4.4-.8-6.1-2.1l-.3-.3 2.9-1.3c.8.7 1.8 1.1 2.9 1.1 1.4 0 2.7-.7 3.5-1.8.8-1.1 1.2-2.6 1.2-4.1v-.1c.1-1.7-.7-3.3-2-4.3-1.3-1-3-1.4-4.6-1-1.2.3-2.3 1-3.1 2-.8 1-.9 2.2-.5 3.4.4 1 1.3 1.7 2.4 2.1l.1.1c.1 0 .1.1.1.2 0 .1-.1.2-.2.3l-.3.9c-.1.2-.2.2-.3.2-.1 0-.2 0-.3-.1-1.2-.6-2.2-1.5-2.8-2.7-.7-1.3-.8-2.8-.3-4.2.5-1.5 1.5-2.7 2.9-3.5 1.4-.8 3.1-1.1 4.6-.9 1.9.3 3.5 1.3 4.5 2.8 1.1 1.5 1.5 3.3 1.2 5.1-.2 1.4-.8 2.7-1.7 3.8s-2.2 2-3.7 2.5c-.6.2-1.2.3-1.8.3z"/></svg>
+                    0817751861
+                </a>
+                <a href="https://t.me/agungpermana48" class="contact-link" target="_blank">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15H9V9h2v8zm0-10H9V5h2v2zm6 6h-8v-2h8v2zm0-4h-8V7h8v2z"/></svg>
+                    @agungpermana48
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Agung Permana. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
